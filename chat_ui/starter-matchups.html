@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starter Scoring Matchups · NBA Sequential Chat</title>
+  <link rel="stylesheet" href="/chat-ui/styles.css?v=courtside1">
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("embedded");
+  </script>
+  <style>
+    .embedded body { background: transparent; }
+    .embedded .layout { width: 100%; padding: 0 4px 20px; }
+    .embedded .archive-link { display: none; }
+    .embedded .hero { margin: 0; padding: 0; }
+    .hero { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 76px; }
+    .hero h1 { margin: 0 auto 0 0; }
+    .embedded .lede { display: none; }
+    .lede { flex-basis: 100%; }
+    .embedded .form-panel { padding: 21px; }
+    .embedded .filters { margin-top: 0; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); align-items: end; }
+    .team-field { display: grid; min-width: 0; gap: 6px; font: 600 13px var(--font); }
+    #team-toggle { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; font: 14px var(--font); border-radius: 6px; border: 1px solid #cad3df; background: white; color: var(--ink); text-align: left; }
+    #team-toggle::after { content: "▾"; }
+    #team-picker { position: fixed; inset: auto; margin: 0; padding: 6px; width: min(920px, calc(100vw - 16px)); box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+    #team-picker:popover-open { display: grid; grid-template-columns: repeat(5, 1fr); }
+    #team-picker label { cursor: pointer; position: relative; display: flex; align-items: center; padding: 7px; border-radius: 6px; font: .92rem/1.2 var(--font); }
+    #team-picker input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    #team-picker label:hover, #team-picker label:has(:checked) { background: var(--accent-soft); }
+    #team-picker label:has(:focus-visible) { outline: 2px solid var(--accent-deep); }
+    @media (max-width: 650px) {
+      #team-picker:popover-open { grid-template-columns: repeat(3, 1fr); }
+      #team-picker label { padding: 5px; font-size: .82rem; }
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font: 14px var(--font); }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    thead th { color: var(--muted); font-size: 12px; font-weight: 600; background: #f4f6f8; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    td time { white-space: nowrap; }
+    thead button { padding: 3px 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; box-shadow: none; }
+    thead button:hover { text-decoration: underline; }
+    th[aria-sort="ascending"] button::after { content: " ↑"; }
+    th[aria-sort="descending"] button::after { content: " ↓"; }
+    td small { display: block; color: var(--muted); margin-top: 4px; }
+    summary { cursor: pointer; color: var(--accent-deep); }
+    td ul { min-width: 15rem; padding-left: 1.1rem; line-height: 1.7; }
+    #status { color: var(--muted); font: 13px/1.5 var(--font); }
+    th:has([data-sort="points"]) { white-space: nowrap; }
+    .table-defense-label { padding-top: 14px; }
+    #copy-status:not(:empty) { display: block; margin-bottom: 6px; }
+    td:first-child:not([colspan]), td:nth-child(4) { font-weight: 600; }
+    td small { font-weight: 400; }
+    td:nth-child(3), #copy-status { color: var(--muted); }
+    td:nth-child(4) { white-space: nowrap; }
+    td:nth-child(4)::before {
+      content: "";
+      display: inline-block;
+      width: var(--points-bar);
+      height: 6px;
+      margin: 0 8px 3px 0;
+      background: #f7874a;
+      border-radius: 2px;
+    }
+    tbody tr:hover { background: #f7f9fb; }
+    .table-scroll { margin-top: 8px; }
+    #team-picker { max-height: calc(100dvh - 16px); overflow: auto; }
+    @media (max-width: 620px) {
+      th, td { padding: 10px 5px; }
+      .embedded .form-panel { padding: 14px; }
+      td:nth-child(4)::before { display: none; }
+      .embedded .hero { padding-block: 8px; }
+      .embedded h1 { font-size: 20px; }
+    }
+    @media (max-width: 440px) {
+      .embedded .filters { grid-template-columns: 1fr; }
+      #team-picker:popover-open { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <a class="archive-link" href="/">← Matchup analyzer</a>
+    <header class="hero hero-compact">
+      <h1>Starter scoring matchups</h1>
+      <button class="secondary-button" id="copy-names" type="button" hidden>Copy question and game results</button>
+      <p class="lede">Filter starts by scoring type, or select a player to find opponents with the closest season-long Synergy mix.</p>
+    </header>
+    <section class="panel form-panel" aria-label="Starter scoring table">
+      <div class="analysis-form filters">
+        <div class="team-field">
+          <span id="team-label">Defensive team</span>
+          <button type="button" id="team-toggle" popovertarget="team-picker" aria-labelledby="team-label team-toggle">Atlanta Hawks</button>
+        </div>
+        <label>Compare Synergy profile<select id="target-player" disabled><option value="">Filter by scoring type</option></select></label>
+        <label>Primary scoring type<select id="type" disabled></select></label>
+        <label>Secondary scoring type<select id="secondary-type" disabled><option value="">None</option></select></label>
+      </div>
+      <div popover id="team-picker" role="radiogroup" aria-labelledby="team-label">
+        <label><input type="radio" name="defense" data-abbr="ATL" value="1610612737" checked><span>Atlanta Hawks</span></label>
+        <label><input type="radio" name="defense" data-abbr="BOS" value="1610612738"><span>Boston Celtics</span></label>
+        <label><input type="radio" name="defense" data-abbr="BKN" value="1610612751"><span>Brooklyn Nets</span></label>
+        <label><input type="radio" name="defense" data-abbr="CHA" value="1610612766"><span>Charlotte Hornets</span></label>
+        <label><input type="radio" name="defense" data-abbr="CHI" value="1610612741"><span>Chicago Bulls</span></label>
+        <label><input type="radio" name="defense" data-abbr="CLE" value="1610612739"><span>Cleveland Cavaliers</span></label>
+        <label><input type="radio" name="defense" data-abbr="DAL" value="1610612742"><span>Dallas Mavericks</span></label>
+        <label><input type="radio" name="defense" data-abbr="DEN" value="1610612743"><span>Denver Nuggets</span></label>
+        <label><input type="radio" name="defense" data-abbr="DET" value="1610612765"><span>Detroit Pistons</span></label>
+        <label><input type="radio" name="defense" data-abbr="GSW" value="1610612744"><span>Golden State Warriors</span></label>
+        <label><input type="radio" name="defense" data-abbr="HOU" value="1610612745"><span>Houston Rockets</span></label>
+        <label><input type="radio" name="defense" data-abbr="IND" value="1610612754"><span>Indiana Pacers</span></label>
+        <label><input type="radio" name="defense" data-abbr="LAC" value="1610612746"><span>Los Angeles Clippers</span></label>
+        <label><input type="radio" name="defense" data-abbr="LAL" value="1610612747"><span>Los Angeles Lakers</span></label>
+        <label><input type="radio" name="defense" data-abbr="MEM" value="1610612763"><span>Memphis Grizzlies</span></label>
+        <label><input type="radio" name="defense" data-abbr="MIA" value="1610612748"><span>Miami Heat</span></label>
+        <label><input type="radio" name="defense" data-abbr="MIL" value="1610612749"><span>Milwaukee Bucks</span></label>
+        <label><input type="radio" name="defense" data-abbr="MIN" value="1610612750"><span>Minnesota Timberwolves</span></label>
+        <label><input type="radio" name="defense" data-abbr="NOP" value="1610612740"><span>New Orleans Pelicans</span></label>
+        <label><input type="radio" name="defense" data-abbr="NYK" value="1610612752"><span>New York Knicks</span></label>
+        <label><input type="radio" name="defense" data-abbr="OKC" value="1610612760"><span>Oklahoma City Thunder</span></label>
+        <label><input type="radio" name="defense" data-abbr="ORL" value="1610612753"><span>Orlando Magic</span></label>
+        <label><input type="radio" name="defense" data-abbr="PHI" value="1610612755"><span>Philadelphia 76ers</span></label>
+        <label><input type="radio" name="defense" data-abbr="PHX" value="1610612756"><span>Phoenix Suns</span></label>
+        <label><input type="radio" name="defense" data-abbr="POR" value="1610612757"><span>Portland Trail Blazers</span></label>
+        <label><input type="radio" name="defense" data-abbr="SAC" value="1610612758"><span>Sacramento Kings</span></label>
+        <label><input type="radio" name="defense" data-abbr="SAS" value="1610612759"><span>San Antonio Spurs</span></label>
+        <label><input type="radio" name="defense" data-abbr="TOR" value="1610612761"><span>Toronto Raptors</span></label>
+        <label><input type="radio" name="defense" data-abbr="UTA" value="1610612762"><span>Utah Jazz</span></label>
+        <label><input type="radio" name="defense" data-abbr="WAS" value="1610612764"><span>Washington Wizards</span></label>
+      </div>
+      <h2 class="table-defense-label" id="starts-defense-label"></h2>
+      
+      <button class="secondary-button" id="retry" hidden>Try again</button>
+      <span id="copy-status" role="status"></span>
+      <div class="table-scroll">
+        <table aria-label="Opposing starter game results">
+          <thead><tr>
+            <th scope="col"><button type="button" data-sort="name">Player</button></th>
+            <th scope="col" class="number"><button type="button" data-sort="metric" id="usage-heading">Season usage</button></th>
+            <th scope="col"><button type="button" data-sort="date">Game date</button></th>
+            <th scope="col" class="number"><button type="button" data-sort="points">Points scored</button></th>
+            <th scope="col" id="details-heading">Other season scoring types</th>
+          </tr></thead>
+          <tbody><tr><td colspan="5">Loading starter matchups…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script src="/chat-ui/team-filter-title.js?v=2"></script>
+  <script src="/chat-ui/starter-matchups.js?v=31"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "NBA Article Browser Fallback",
+  "version": "0.1.0",
+  "description": "Reads articles in your signed-in Chrome session when the local NBA app cannot extract them.",
+  "permissions": ["tabs", "scripting", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8010/*", "http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "NBA Article Browser Fallback" }
+}

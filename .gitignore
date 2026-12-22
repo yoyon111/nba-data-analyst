@@ -1,0 +1,22 @@
+# Local credentials and browser profiles
+.env
+.env.*
+!.env.example
+.chrome-profile/
+.edge-*/
+
+# Generated data and application status
+/cache/
+/runs/
+/chat_ui/playerstyles_snapshot_status.json
+/chat_ui/synergy_snapshot_status.json
+
+# Python environments and local diagnostics
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.log
+*.tmp
+/_tmp_*

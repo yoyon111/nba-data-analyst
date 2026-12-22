@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Sequential Chat — Design Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 900px; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--bg); }
+    body.broadcast { --bg:#090e19; --surface:#111b2a; --surface2:#162336; --text:#f5f7fa; --muted:#9dabbc; --line:#2b3a4e; --accent:#ff763b; --accent2:#f9bd58; --soft:#253043; --button:#ff763b; --buttonText:#0a0e17; --font:Arial,Helvetica,sans-serif; }
+    body.lab { --bg:#f2f5f7; --surface:#ffffff; --surface2:#f7f9fa; --text:#182633; --muted:#647381; --line:#dce4e8; --accent:#ec633d; --accent2:#167d8b; --soft:#e8f1f2; --button:#182633; --buttonText:white; --font:Arial,Helvetica,sans-serif; }
+    body.retro { --bg:#f4ead4; --surface:#fff8e8; --surface2:#f9efda; --text:#203453; --muted:#686659; --line:#b9ae98; --accent:#ba392d; --accent2:#285e83; --soft:#eee0c3; --button:#ba392d; --buttonText:#fff7e8; --font:Georgia,'Times New Roman',serif; }
+    .page { width: 1400px; max-width: calc(100% - 80px); margin: auto; padding-bottom: 48px; }
+    .top { height: 84px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font-family:var(--font); font-weight:900; font-size:19px; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; border-radius:8px; background:var(--accent); color:var(--buttonText); display:grid; place-items:center; font:900 15px Arial; transform:rotate(-7deg); }
+    .top-right { display:flex; align-items:center; gap:24px; color:var(--muted); font-size:13px; font-weight:700; }
+    .top-right strong { color:var(--text); }
+    .archive { border:1px solid var(--line); padding:10px 15px; border-radius:8px; }
+    .eyebrow { color:var(--accent); font-weight:900; letter-spacing:.17em; text-transform:uppercase; font-size:11px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font:900 48px/1 var(--font); letter-spacing:-.055em; margin:12px 0 13px; }
+    .intro { padding:40px 0 28px; display:flex; justify-content:space-between; align-items:end; gap:30px; }
+    .intro p:last-child { color:var(--muted); margin:0; font-size:15px; }
+    .number { font:900 92px/.9 var(--font); color:var(--accent); letter-spacing:-.1em; opacity:.85; }
+    .matchup { display:grid; grid-template-columns:1fr auto 1fr auto; align-items:center; gap:22px; background:var(--surface); border:1px solid var(--line); padding:22px 28px; border-radius:16px; margin-bottom:18px; }
+    .team small { display:block; color:var(--muted); font-size:11px; letter-spacing:.15em; font-weight:800; margin-bottom:5px; }
+    .team strong { font:900 27px/1.1 var(--font); letter-spacing:-.04em; }
+    .vs { color:var(--accent); font-weight:900; font-style:italic; font-size:25px; }
+    .season { padding:8px 12px; border:1px solid var(--line); border-radius:8px; color:var(--muted); font-size:13px; font-weight:800; }
+    .grid { display:grid; grid-template-columns: 1.02fr 1fr; gap:18px; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    .panel-head { padding:24px 26px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+    .panel-head h2 { font:900 22px/1 var(--font); letter-spacing:-.04em; margin:0; }
+    .panel-head span { font-size:11px; color:var(--muted); font-weight:800; letter-spacing:.13em; }
+    .panel-body { padding:22px 26px 26px; }
+    .formgrid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    .field.wide { grid-column:1/-1; }
+    .field label { display:block; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:7px; }
+    .input { border:1px solid var(--line); border-radius:8px; background:var(--surface2); min-height:42px; padding:12px 13px; font-size:13px; color:var(--text); }
+    .textarea { min-height:62px; }
+    .subhead { font-size:11px; font-weight:900; letter-spacing:.13em; color:var(--accent); margin:22px 0 12px; text-transform:uppercase; }
+    .lanes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .lane { padding:13px; border:1px solid var(--line); border-radius:9px; background:var(--surface2); }
+    .lane strong { display:block; font-size:14px; margin-bottom:6px; }
+    .lane small { font-size:11px; color:var(--muted); }
+    .go { margin-top:20px; border:0; background:var(--button); color:var(--buttonText); border-radius:8px; padding:15px 18px; width:100%; font-weight:900; font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+    .live { display:flex; align-items:center; gap:7px; color:var(--accent); font-size:12px; font-weight:900; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--soft); }
+    .status { padding:20px 26px; border-bottom:1px solid var(--line); background:var(--surface2); }
+    .status strong { display:block; font-size:15px; margin:0 0 9px; }
+    .progress { height:5px; background:var(--line); border-radius:10px; overflow:hidden; }
+    .progress i { display:block; width:68%; height:100%; background:var(--accent); }
+    .results { padding:20px 26px; }
+    .result { border:1px solid var(--line); background:var(--surface2); border-radius:10px; padding:17px 18px; margin-bottom:12px; }
+    .result-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .result h3 { font:900 17px/1 var(--font); margin:0; }
+    .pill { border-radius:20px; background:var(--soft); color:var(--accent); padding:5px 9px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.07em; }
+    .steps { display:flex; gap:5px; margin-bottom:12px; }
+    .steps b { flex:1; height:4px; border-radius:5px; background:var(--accent); }
+    .steps b.off { background:var(--line); }
+    .result p { font-size:12px; line-height:1.5; color:var(--muted); margin:0; }
+    .result p strong { color:var(--text); }
+    .footnote { font-size:11px; color:var(--muted); margin:17px 0 0; }
+    .broadcast .page { position:relative; }
+    .broadcast .page:before { content:""; position:absolute; z-index:-1; top:80px; right:-150px; width:700px; height:500px; background:radial-gradient(circle,#183251 0%,transparent 65%); }
+    .broadcast .matchup { border-top:3px solid var(--accent); }
+    .broadcast .result { border-left:3px solid var(--accent); }
+    .broadcast .panel-head { background:#121f30; }
+    .lab .intro { padding-top:47px; }
+    .lab .number { color:#dce7eb; }
+    .lab .matchup,.lab .panel { box-shadow:0 10px 35px rgba(23,43,54,.06); }
+    .lab .result { border-left:3px solid var(--accent2); }
+    .lab .pill { color:var(--accent2); }
+    .lab .dot,.lab .progress i,.lab .steps b { background:var(--accent2); }
+    .lab .live { color:var(--accent2); }
+    .retro { background-image:repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(32,52,83,.025) 32px); }
+    .retro .top { border-bottom:3px double var(--text); }
+    .retro .mark { border-radius:50%; transform:none; }
+    .retro h1 { text-transform:uppercase; letter-spacing:-.06em; }
+    .retro .matchup { border:2px solid var(--text); border-radius:2px; box-shadow:6px 6px 0 var(--soft); }
+    .retro .panel { border-radius:2px; border:2px solid var(--text); }
+    .retro .panel-head { border-bottom:2px solid var(--text); }
+    .retro .input,.retro .lane,.retro .result,.retro .go { border-radius:2px; }
+    .retro .result { border-left:5px solid var(--accent2); }
+    .retro .eyebrow,.retro .panel-head span,.retro .field label,.retro .subhead,.retro .team small { font-family:Arial,sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top"><div class="brand"><div class="mark">NBA</div><span>SEQUENTIAL CHAT</span></div><div class="top-right"><span>ANALYZER</span><span class="archive">VIEW ARCHIVE ↗</span></div></header>
+    <section class="intro"><div><div class="eyebrow" id="styleLabel"></div><h1 id="headline"></h1><p>Three-step NBA matchup analysis, from scouting to final ranking.</p></div><div class="number">02<span style="font-size:20px;vertical-align:top;letter-spacing:0"> / LANES</span></div></section>
+    <section class="matchup"><div class="team"><small>OFFENSE</small><strong>Boston Celtics</strong></div><div class="vs">VS</div><div class="team"><small>DEFENSE</small><strong>New York Knicks</strong></div><div class="season">2025–26 SEASON</div></section>
+    <main class="grid">
+      <section class="panel"><div class="panel-head"><h2>Matchup input</h2><span>01 / CONFIGURE</span></div><div class="panel-body"><div class="formgrid"><div class="field"><label>Offensive team</label><div class="input">Boston Celtics</div></div><div class="field"><label>Defensive team</label><div class="input">New York Knicks</div></div><div class="field wide"><label>Offensive players</label><div class="input textarea">Jayson Tatum<br>Jaylen Brown · Derrick White · Jrue Holiday</div></div><div class="field"><label>Defensive lineup</label><div class="input">Brunson · Bridges · Anunoby...</div></div><div class="field"><label>Injuries or absences</label><div class="input">None listed</div></div></div><div class="subhead">Lane setup</div><div class="lanes"><div class="lane"><strong>Lane 01</strong><small>Personnel · Model: Sol · High</small></div><div class="lane"><strong>Lane 02</strong><small>Scheme · Model: Sol · High</small></div></div><button class="go">Run sequential analysis →</button></div></section>
+      <section class="panel"><div class="panel-head"><h2>Analysis output</h2><span class="live"><i class="dot"></i> LIVE ANALYSIS</span></div><div class="status"><strong>Step 2 of 3 · Reviewing evidence</strong><div class="progress"><i></i></div></div><div class="results"><article class="result"><div class="result-top"><h3>01 / Personnel</h3><span class="pill">Step 2 running</span></div><div class="steps"><b></b><b></b><b class="off"></b></div><p><strong>Current focus:</strong> wing defenders, likely assignments, and availability context.</p></article><article class="result"><div class="result-top"><h3>02 / Scheme</h3><span class="pill">Step 2 running</span></div><div class="steps"><b></b><b></b><b class="off"></b></div><p><strong>Current focus:</strong> pick-and-roll coverages, transition defense, and shot profile.</p></article><article class="result"><div class="result-top"><h3>03 / Final ranking</h3><span class="pill">Queued</span></div><div class="steps"><b></b><b class="off"></b><b class="off"></b></div><p><strong>Up next:</strong> combine research into a ranked matchup outlook.</p></article><p class="footnote">CONCEPT PREVIEW · Example content to show the visual direction.</p></div></section>
+    </main>
+  </div>
+  <script>
+    const themes = {broadcast:['Courtside Broadcast','Game night, in focus.'],lab:['Sports Analytics Lab','A clearer view of the matchup.'],retro:['Retro Game Program','The matchup, printed bold.']};
+    const key = new URLSearchParams(location.search).get('theme') || 'broadcast';
+    const theme = themes[key] ? key : 'broadcast';
+    document.body.className = theme;
+    document.getElementById('styleLabel').textContent = themes[theme][0];
+    document.getElementById('headline').textContent = themes[theme][1];
+    document.title = themes[theme][0] + ' — NBA Sequential Chat Preview';
+  </script>
+</body>
+</html>

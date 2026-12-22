@@ -1,0 +1,43 @@
+--------(if offense has a power house offensive player like wemby and luka)
+
+i mean so much of the offense is concentrated in [[powerhouse]].. surely they wont just leave his spots open and will develop a plan to contain him at the cost of opening up opportunites for other players right? 
+if so how would they characteristcally go about this and what holes would open up as a result, and ranking his teammates based on who benefits the most
+
+====================================================================
+INJURY DEFENSIVE HOLES:
+with brooks and mark williams being out and these being the remaining players on the suns, what holes open up in the defense and what type of scorers would best take advtanage? or are liabilites gone?
+
+with [injuries] being out and these being the remaining bench players on the [taem], what holes open up in the defense and what type of scorers would best take advtanage? or are liabilites gone?
+[defensive bench lineup]
+----
+rank who best takes advantage in terms of scoring archetype(not caliber)
+[offensive lineup]
+----
+these are the defensive starters
+[defensive starter lineup]
+----
+====================================================================
+
+does a [guard/forward] and anchor unit of [defensive trio] have the capabilities of defending [offensive player's] scoring or are they more vulnerable than the average unit he would face? we're trying to predict if his scoring will be more or less efficient than his usual. dont look at past matchups
+
+====================================================================
+
+how does the [[taem]] offensive geometry and player gravity change with the lack of [[injuries]](replaced by [[replacements]])?
+
+[[INSERT LINEUP HERE]]
+
+explain how the players in the lineup are affected and rank who gets better and worse scoring ease
+
+
+==================================================================
+
+use props.cash player filter that filters players history vs teams of defense type
+RULES:
+1) NO SHOT CHUCKERS - ONLY UNDERS ON THEIR TEAMMATEs
+2) only unders on unstructured teams - pacers*, kings, wizards, nets,  jazz, hornets
+3) when key players are missing on opposing teams, look for overs
+4) only bet unders on stars when unqiue circumstances exist causing things to be harder, outside of regular scheme matchups
+(ie. spacer is injured so star center is gonna get crowded on)
+5) overs vs teams that have new big trade acquistions/losses, over/under on the team but look for overs on stars if possible since they'll rely on them 
+6) Overs vs back to backs (doesn't have to be star, just best suited player)
+7) Overs on bench players when opposing team has a couple of injuries

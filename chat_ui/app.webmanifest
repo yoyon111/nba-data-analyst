@@ -1,0 +1,25 @@
+{
+  "name": "NBA Sequential Chat",
+  "short_name": "NBA Chat",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efe6d7",
+  "theme_color": "#1d2433",
+  "icons": [
+    {
+      "src": "/chat-ui/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/chat-ui/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/app-icon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

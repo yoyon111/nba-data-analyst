@@ -1,0 +1,187 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Matchup tables · Night Shift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172132;font:14px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.row,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{background:#142131;color:white;padding:16px 2.5%;font-weight:600}
+svg{color:#ff8544;margin-right:-8px}strong{font-size:19px;letter-spacing:-.6px}
+nav{margin-left:auto;font-size:13px;color:#e1e8f2}
+aside{display:flex;flex-wrap:wrap;gap:18px;padding:10px 2.5%;background:white;border-bottom:1px solid #dce2ea;color:#536175;font-size:12px}
+aside b{color:#22334a;margin-left:4px}small{margin-left:auto;font-size:12px}
+main{display:grid;grid-template-columns:1.04fr 1fr;gap:2%;padding:0 2.5%}
+section{min-width:0;height:calc(100dvh - 104px);overflow:auto;scrollbar-width:thin;padding:0 6px 24px 0}
+.row{min-height:76px;gap:8px}h2{margin:0 auto 0 0;font-size:23px;letter-spacing:-.8px}article{background:white;border:1px solid #dce2ea;border-radius:10px;padding:21px}
+form,.filters,.two-up{display:grid;gap:16px}.filters,.two-up{grid-template-columns:1fr 1fr}.two-up:has(#season){grid-template-columns:2fr 1fr}
+[hidden]{display:none!important}
+h3{margin:6px 0 0;text-transform:uppercase;font-size:11px;letter-spacing:1.5px;color:#475a70;border-top:1px solid #dce2ea;padding-top:20px}
+h3:first-child{border:0;padding:0;margin:0}
+label{display:block;font-size:13px;font-weight:600;min-width:0}
+input,textarea,select,button{font:14px 'Segoe UI',sans-serif;color:inherit;background:white;border:1px solid #cad3df;border-radius:6px;padding:8px 11px}
+input,textarea,select{display:block;width:100%;margin-top:6px}textarea{line-height:1.48;resize:vertical}
+label:has([readonly]){position:relative;padding-top:5px}textarea[readonly]{background:#f6f8fa;color:#536175;height:74px;margin-top:12px;font-size:13px}
+button{font-size:13px;font-weight:600;padding:7px 12px}label button{position:absolute;right:0;top:0;color:#245783;border:0;padding:5px 0}
+#swapTeamsButton{font-size:18px;padding:3px 10px}
+#runButton{background:#ff803c;border:none;width:100%}
+h4{margin:26px 0 12px;font-size:16px;letter-spacing:-.3px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+td,th{padding:14px 10px;border-bottom:1px solid #e5e9ee}th{font-size:12px;color:#576579;background:#f4f6f8;padding-block:11px}
+td:first-child,th:first-child{text-align:left}td:first-child,td:last-child{font-weight:600}td:nth-child(3){color:#536175}
+i{display:inline-block;height:6px;background:#f7874a;margin:0 12px 3px 0;border-radius:2px}
+@media(max-width:1099px){main{display:block}section{height:auto}article{overflow:auto}nav{margin:0}}
+@media(max-width:560px){.filters{grid-template-columns:1fr}h2{font-size:18px}article{padding:12px}small{margin:0}}
+
+body{--muted:#555;--accent:#333;--line:#ddd}
+aside,article,h3,td,th,input,textarea,select,button{border-color:var(--line)}
+aside,td:nth-child(3),th,h3,textarea[readonly]{color:var(--muted)}
+aside b{color:inherit}label button,svg{color:var(--accent)}
+i,#runButton{background:var(--accent)}
+section{scrollbar-color:var(--line) transparent}
+nav{display:flex;gap:22px}
+.row{min-height:70px}td{padding-block:12px}
+@media(max-width:1250px){h2{font-size:20px}.row button{font-size:12px;padding-inline:7px}td,th{padding-inline:6px}}
+
+body{background:#0c1014;color:#ebf2f5;--line:#2b353c;--muted:#a4b3c1;--accent:#59eed0;color-scheme:dark}
+header,aside,article,label button{background:transparent}header{padding-block:14px;border-bottom:1px solid var(--line)}
+strong{letter-spacing:-.7px}nav{color:#bcc8d1}
+aside,th,h3,td:not(:first-child),small{font:13px Consolas,monospace}
+aside span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin:0 7px 2px 0;border-radius:50%}
+aside b{color:white;font-weight:400}
+main{gap:0;padding:0;grid-template-columns:1fr 1.1fr}
+section{padding:0 4.6% 20px;height:calc(100dvh - 94px)}
+section+section{border-left:1px solid var(--line);background:#10151a}
+article{border:none;padding:0}
+h2{font-size:21px}h2:before{content:"01 / ";color:var(--accent);font:14px Consolas}section+section h2:before{content:"02 / "}
+input,textarea,select,button,textarea[readonly]{background:#181f26;border-radius:4px}
+textarea[readonly]{background:#11171c}
+label{color:#c2cfdb}input,textarea,select{color:#fff}
+h3{color:var(--accent);font-size:12px}
+form{gap:13px}th{background:#1d262e;font-size:12px}
+td{padding-block:13px}td:last-child{color:var(--accent);font-weight:700;font-size:15px}
+i{height:10px;border-radius:0;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px)}
+h4{border-top:1px solid var(--line);padding-top:20px}
+#runButton{color:#091d1a}
+@media(max-width:1099px){section{height:auto}}
+</style>
+<header><svg width="33" height="26" viewBox="0 0 34 26" stroke="currentColor" fill="none" stroke-width="2"><rect x="1" y="1" width="32" height="24" rx="3"/><path d="M17 1v24M1 8h6v10H1M33 8h-6v10h6"/><circle cx="17" cy="13" r="5"/></svg><strong>NBA matchup tables</strong><nav><span>Starter scoring matchups ↗</span><span>View archive</span><span>Overs blacklist</span></nav></header>
+<aside> <span>Synergy <b>Dec 13</b></span><span>Playerstyles <b>Dec 13</b></span><small>OpenAI <b>$12.65</b>　　 Brave <b>$8.00</b>　　 Exa <b>$6.80</b>　　 Claude <b>$3.53</b>　 ✎</small></aside>
+<main><section><div class=row><h2>Matchup input</h2><button id=swapTeamsButton>⇄</button><button>Reset inputs</button></div><article><form class="analysis-form" id="analysis-form">
+<h3>Offense</h3><label>
+                  Offensive team
+                  <input autocomplete="off" id="offensiveTeam" list="teamOptions" placeholder="" type="text" value="New York Knicks"/>
+</label>
+<label>
+                  Offensive players
+                  <textarea id="offensivePlayers" placeholder="One player per line; optional injury or trade note in parentheses" rows="5">Jalen Brunson
+Mikal Bridges
+OG Anunoby
+Josh Hart
+Karl-Anthony Towns</textarea>
+</label>
+<label>
+                Offense prompt for ChatGPT
+                <button class="secondary-button" id="copyStep1Prompt" type="button">Copy prompt</button><textarea id="manualStep1Prompt" readonly="" rows="6">Review the New York Knicks offensive lineup against Boston. Identify the primary scoring options and how each player creates shots.</textarea>
+</label>
+
+<h3>Defense</h3><div class="two-up">
+<label>
+                    Defensive team
+                  <input autocomplete="off" id="defensiveTeam" list="teamOptions" placeholder="" type="text" value="Boston Celtics"/>
+<datalist id="teamOptions">
+<option value="Atlanta Hawks"></option>
+<option value="Boston Celtics"></option>
+<option value="Brooklyn Nets"></option>
+<option value="Charlotte Hornets"></option>
+<option value="Chicago Bulls"></option>
+<option value="Cleveland Cavaliers"></option>
+<option value="Dallas Mavericks"></option>
+<option value="Denver Nuggets"></option>
+<option value="Detroit Pistons"></option>
+<option value="Golden State Warriors"></option>
+<option value="Houston Rockets"></option>
+<option value="Indiana Pacers"></option>
+<option value="Los Angeles Clippers"></option>
+<option value="Los Angeles Lakers"></option>
+<option value="Memphis Grizzlies"></option>
+<option value="Miami Heat"></option>
+<option value="Milwaukee Bucks"></option>
+<option value="Minnesota Timberwolves"></option>
+<option value="New Orleans Pelicans"></option>
+<option value="New York Knicks"></option>
+<option value="Oklahoma City Thunder"></option>
+<option value="Orlando Magic"></option>
+<option value="Philadelphia 76ers"></option>
+<option value="Phoenix Suns"></option>
+<option value="Portland Trail Blazers"></option>
+<option value="Sacramento Kings"></option>
+<option value="San Antonio Spurs"></option>
+<option value="Toronto Raptors"></option>
+<option value="Utah Jazz"></option>
+<option value="Washington Wizards"></option>
+</datalist>
+</label>
+<label>
+                  Season
+                  <input id="season" type="text" value="2026-27"/>
+</label>
+</div>
+<label>
+                Defensive lineup
+                <textarea id="defensiveLineup" placeholder="" rows="5">Derrick White
+Jaylen Brown
+Jayson Tatum
+Sam Hauser
+Neemias Queta</textarea>
+</label>
+<label>
+<span class="field-label field-label--bench">Bench defensive players</span>
+<textarea id="defensiveBench" placeholder="One available bench player per line" rows="3"></textarea>
+</label>
+<label>
+                Coach context
+                <input id="coachContext" placeholder="" type="text"/>
+</label>
+<label>
+<span class="field-label field-label--injuries">Injuries or absences</span>
+<textarea id="injuries" placeholder="One absent player per line; names are enough" rows="3"></textarea>
+</label>
+<label>
+                Defense prompt for ChatGPT
+                <button class="secondary-button" id="copyDefensePrompt" type="button">Copy prompt</button><textarea id="defensePrompt" readonly="" rows="6"></textarea>
+</label>
+
+<h3>Game filters</h3><label>
+                Defensive rankings game filter
+                <select id="synergyScope">
+<option value="season">Full season</option>
+<option selected="" value="recent">Selected team’s recent games</option>
+<option value="player">Filter by player</option>
+</select>
+</label>
+<label id="synergyGamesField">
+                Games to include
+                <input id="synergyGames" max="82" min="1" required="" step="1" type="number" value="10"/>
+</label>
+<div class="two-up" hidden="" id="synergyPlayerFields">
+<label>
+                  Player name
+                  <input autocomplete="off" id="synergyPlayer" placeholder="Player name" type="text"/>
+</label>
+<label>
+                  Player filter
+                  <select id="synergyPresence">
+<option value="with">Games player played</option>
+<option selected="" value="without">Games player did not play</option>
+</select>
+</label>
+</div>
+<p class="research-hint">For Synergy, recent games require saved snapshots at both ends of the selected window. The 15-game setting also tries 16 then 14 if its starting snapshot is missing. Player filtering treats the first snapshot’s per-game average as one approximate game and ignores earlier games. Consecutive selected games use outer snapshots; games without usable boundaries are skipped.</p>
+<div class="two-up">
+<div class="status-box" id="statusBox">
+<span class="status-label">Status</span>
+<strong id="statusText">Ready</strong>
+
+</div>
+</div>
+<div class="actions">
+<button id="runButton" type="submit">Run</button>
+</div>
+</form></article></section>
+<section><div class=row><h2>Starter scoring matchups</h2><button>Copy question and game results</button></div><article><div class=filters><label>Defensive team<select><option>Boston Celtics</option></select></label><label>Compare Synergy profile<select><option>Filter by scoring type</option></select></label><label>Primary scoring type<select><option>Pick & roll ball handler</option></select></label><label>Secondary scoring type<select><option>None</option></select></label></div><h4>Starters vs. Boston Celtics</h4><table><tr><th>Player</th><th>Season usage</th><th>Game date</th><th>Points scored ↓</th></tr><tr><td>Tyrese Maxey</td><td>31.2%</td><td>Dec 11, 2026</td><td><i style="width:59.4px"></i>36</td></tr><tr><td>Donovan Mitchell</td><td>30.8%</td><td>Dec 6, 2026</td><td><i style="width:54.449999999999996px"></i>33</td></tr><tr><td>Cade Cunningham</td><td>29.1%</td><td>Dec 8, 2026</td><td><i style="width:47.849999999999994px"></i>29</td></tr><tr><td>Devin Booker</td><td>28.4%</td><td>Dec 1, 2026</td><td><i style="width:44.55px"></i>27</td></tr><tr><td>Jamal Murray</td><td>25.6%</td><td>Dec 9, 2026</td><td><i style="width:39.599999999999994px"></i>24</td></tr><tr><td>Tyrese Haliburton</td><td>23.1%</td><td>Dec 4, 2026</td><td><i style="width:34.65px"></i>21</td></tr><tr><td>Darius Garland</td><td>24.5%</td><td>Dec 6, 2026</td><td><i style="width:31.349999999999998px"></i>19</td></tr><tr><td>Andrew Nembhard</td><td>17.8%</td><td>Dec 4, 2026</td><td><i style="width:23.099999999999998px"></i>14</td></tr></table></article><p style="color:#657388;font-size:12px">Design preview · Sample data only</p></section></main>

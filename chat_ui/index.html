@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA Sequential Chat</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/chat-ui/icon-192.png?v=20260406a" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/chat-ui/icon-512.png?v=20260406a" />
+    <link rel="icon" type="image/x-icon" href="/app-icon.ico?v=20260406a" />
+    <link rel="shortcut icon" type="image/x-icon" href="/app-icon.ico?v=20260406a" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/chat-ui/icon-192.png?v=20260406a" />
+    <link rel="manifest" href="/app.webmanifest?v=20260406a" />
+    <meta name="theme-color" content="#142131" />
+    <meta name="application-name" content="NBA Sequential Chat" />
+    <link rel="stylesheet" href="/chat-ui/styles.css?v=20261218tables" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="app-header">
+        <div class="masthead">
+          <h1>
+            <svg aria-hidden="true" width="33" height="26" viewBox="0 0 34 26" stroke="currentColor" fill="none" stroke-width="2">
+              <rect x="1" y="1" width="32" height="24" rx="3"/>
+              <path d="M17 1v24M1 8h6v10H1M33 8h-6v10h6"/>
+              <circle cx="17" cy="13" r="5"/>
+            </svg>
+            NBA matchup tables
+          </h1>
+          <nav aria-label="Matchup tools">
+            <button id="openArchiveButton" type="button">View archive</button>
+            <button id="openBlacklistButton" type="button">Overs blacklist</button>
+          </nav>
+        </div>
+        <div class="service-strip">
+          <div class="snapshots">
+            <p class="snapshot-note" id="synergySnapshotStatus" role="status" aria-live="polite">Synergy snapshot: checking…</p>
+            <p class="snapshot-note" id="playerstylesSnapshotStatus" role="status" aria-live="polite">Playerstyles snapshots: checking…</p>
+          </div>
+          <div class="top-bar">
+            <div id="otherBalances" class="other-balances"></div>
+            <details class="balance-widget" id="claudeBalanceWidget">
+              <summary title="Edit Claude balance estimate">
+                <span class="balance-label">Claude</span>
+                <strong id="claudeBalanceAmount">Loading…</strong>
+                <span class="balance-edit-icon" aria-hidden="true">✎</span>
+              </summary>
+              <div class="balance-popover">
+                <form id="claudeBalanceForm" class="balance-form">
+                  <label for="claudeBalanceInput">Current Claude balance ($)</label>
+                  <div class="balance-controls">
+                    <input id="claudeBalanceInput" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="3.53" required />
+                    <button type="submit" class="secondary-button">Save</button>
+                  </div>
+                  <p id="claudeBalanceDetail">Estimate for Claude calls made by this app.</p>
+                  <p id="claudeBalanceMessage" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+      <main class="layout analyzer-workspace">
+        <section id="analyzerView">
+          <div class="panel-head matchup-panel-head">
+            <div>
+              <h2>Matchup input</h2>
+            </div>
+            <div class="matchup-panel-actions">
+              <button
+                id="swapTeamsButton"
+                type="button"
+                class="icon-button swap-button"
+                aria-label="Swap offense and defense teams"
+                title="Swap offense and defense teams"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+              <button id="resetInputsButton" type="button" class="secondary-button">Reset inputs</button>
+            </div>
+          </div>
+          <section class="panel form-panel">
+              <form id="analysis-form" class="analysis-form">
+                <h3>Offense</h3>
+                <label>
+                  Offensive team
+                  <input id="offensiveTeam" type="text" list="teamOptions" placeholder="" autocomplete="off" />
+                </label>
+
+                <label>
+                  Offensive starters
+                  <textarea id="offensivePlayers" rows="5" placeholder="One player per line; optional injury or trade note in parentheses"></textarea>
+                </label>
+              <div class="prompt-field">
+                <label for="manualStep1Prompt">Offense prompt for ChatGPT</label>
+                <button type="button" id="copyStep1Prompt" class="secondary-button" aria-label="Copy offense prompt">Copy prompt</button>
+                <textarea id="manualStep1Prompt" rows="3" readonly></textarea>
+              </div>
+
+              <h3>Defense</h3>
+              <div class="two-up">
+                  <label>
+                    Defensive team
+                  <input id="defensiveTeam" type="text" list="teamOptions" placeholder="" autocomplete="off" />
+                  <datalist id="teamOptions">
+                    <option value="Atlanta Hawks"></option>
+                    <option value="Boston Celtics"></option>
+                    <option value="Brooklyn Nets"></option>
+                    <option value="Charlotte Hornets"></option>
+                    <option value="Chicago Bulls"></option>
+                    <option value="Cleveland Cavaliers"></option>
+                    <option value="Dallas Mavericks"></option>
+                    <option value="Denver Nuggets"></option>
+                    <option value="Detroit Pistons"></option>
+                    <option value="Golden State Warriors"></option>
+                    <option value="Houston Rockets"></option>
+                    <option value="Indiana Pacers"></option>
+                    <option value="Los Angeles Clippers"></option>
+                    <option value="Los Angeles Lakers"></option>
+                    <option value="Memphis Grizzlies"></option>
+                    <option value="Miami Heat"></option>
+                    <option value="Milwaukee Bucks"></option>
+                    <option value="Minnesota Timberwolves"></option>
+                    <option value="New Orleans Pelicans"></option>
+                    <option value="New York Knicks"></option>
+                    <option value="Oklahoma City Thunder"></option>
+                    <option value="Orlando Magic"></option>
+                    <option value="Philadelphia 76ers"></option>
+                    <option value="Phoenix Suns"></option>
+                    <option value="Portland Trail Blazers"></option>
+                    <option value="Sacramento Kings"></option>
+                    <option value="San Antonio Spurs"></option>
+                    <option value="Toronto Raptors"></option>
+                    <option value="Utah Jazz"></option>
+                    <option value="Washington Wizards"></option>
+                  </datalist>
+                </label>
+
+                <label>
+                  Season
+                  <input id="season" type="text" value="2026-27" />
+                </label>
+              </div>
+
+              <label>
+                Defensive lineup
+                <textarea id="defensiveLineup" rows="5" placeholder=""></textarea>
+              </label>
+
+              <label>
+                <span class="field-label field-label--bench">Bench defensive players</span>
+                <textarea id="defensiveBench" rows="3" placeholder="One available bench player per line"></textarea>
+              </label>
+
+              <label>
+                Coach context
+                <input id="coachContext" type="text" placeholder="" />
+              </label>
+
+              <label>
+                <span class="field-label field-label--injuries">Injuries or absences</span>
+                <textarea id="injuries" rows="3" placeholder="One absent player per line; names are enough"></textarea>
+              </label>
+              <div class="prompt-field">
+                <label for="defensePrompt">Defense prompt for ChatGPT</label>
+                <button type="button" id="copyDefensePrompt" class="secondary-button" aria-label="Copy defense prompt">Copy prompt</button>
+                <textarea id="defensePrompt" rows="3" readonly></textarea>
+              </div>
+
+              <h3>Game filters</h3>
+              <label>
+                Defensive rankings game filter
+                <select id="synergyScope">
+                  <option value="season">Full season</option>
+                  <option value="recent" selected>Selected team’s recent games</option>
+                  <option value="player">Filter by player</option>
+                </select>
+              </label>
+              <label id="synergyGamesField" hidden>
+                Games to include
+                <input id="synergyGames" type="number" min="1" max="82" step="1" value="10" required />
+              </label>
+              <div class="two-up" id="synergyPlayerFields" hidden>
+                <label>
+                  Player name
+                  <input id="synergyPlayer" type="text" placeholder="Player name" autocomplete="off" />
+                </label>
+                <label>
+                  Player filter
+                  <select id="synergyPresence">
+                    <option value="with">Played for the defensive team</option>
+                    <option value="without" selected>Did not play for the defensive team</option>
+                  </select>
+                </label>
+              </div>
+              <p class="research-hint">For Synergy, recent games require saved snapshots at both ends of the selected window. The 15-game setting also tries 16 then 14 if its starting snapshot is missing. Player filtering treats the first snapshot’s per-game average as one approximate game and ignores earlier games. Consecutive selected games use outer snapshots; games without usable boundaries are skipped.</p>
+
+              <div class="two-up">
+                <div class="status-box" id="statusBox">
+                  <span class="status-label">Status</span>
+                  <strong id="statusText">Ready</strong>
+                  <span id="statusSubtext">Enter players and a defensive team.</span>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="runButton" type="submit">Run</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel results-panel" id="resultsPanel" hidden>
+            <div class="panel-head results-panel-head">
+              <div>
+                <h2>Matchup tables</h2>
+              </div>
+              <button id="clearFinishedButton" type="button" class="secondary-button" disabled>Clear all tables</button>
+            </div>
+            <div id="lanesGrid" class="lanes-grid"></div>
+          </section>
+
+        </section>
+
+        <aside class="scoring-pane" aria-label="Defensive rankings and game results">
+          <div class="scoring-defense"></div>
+          <div class="scoring-defense-results" hidden>
+            <button class="secondary-button" id="clear-defense-filters" type="button">Clear defensive filters</button>
+          </div>
+        </aside>
+
+        <section id="archiveView" hidden>
+          <section class="hero hero-compact">
+            <p class="eyebrow">Archive</p>
+            <h1>Saved NBA Sequential Chat Runs.</h1>
+            <p class="lede">Review saved runs inside the app window and switch right back to the analyzer.</p>
+            <p class="hero-link-row">
+              <button id="backToAnalyzerButton" type="button" class="secondary-button">Back To Analyzer</button>
+              <button id="refreshArchiveButton" type="button" class="secondary-button">Refresh Archive</button>
+            </p>
+          </section>
+
+          <section class="panel archive-panel">
+            <iframe id="archiveFrame" class="archive-frame" title="Archive"></iframe>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="blacklistDialog" class="blacklist-dialog" aria-labelledby="blacklistTitle">
+      <div class="blacklist-dialog-head">
+        <h2 id="blacklistTitle">Overs Blacklist</h2>
+        <button id="closeBlacklistButton" type="button" class="secondary-button" aria-label="Close blacklist">Close</button>
+      </div>
+      <p>Players listed here get a red warning after the report when they appear in the offensive lineup.</p>
+      <form id="blacklistForm" class="blacklist-form">
+        <label for="blacklistNameInput">Add player</label>
+        <div class="blacklist-form-row">
+          <input id="blacklistNameInput" type="text" maxlength="80" autocomplete="off" placeholder="Player name" required />
+          <button type="submit" class="secondary-button">Add</button>
+        </div>
+      </form>
+      <p id="blacklistMessage" role="status" aria-live="polite"></p>
+      <ul id="blacklistPlayers" class="blacklist-players"></ul>
+    </dialog>
+
+    <script src="/chat-ui/team-filter-title.js?v=2"></script>
+    <script src="/chat-ui/defensive-anchors.js?v=1"></script>
+    <script src="/chat-ui/app.js?v=20261219rating"></script>
+  </body>
+</html>
